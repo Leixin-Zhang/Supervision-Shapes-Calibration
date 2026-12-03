@@ -1,0 +1,16 @@
+# Core numeric/data stack
+numpy
+pandas
+scipy
+scikit-learn
+
+# Plotting and analysis scripts
+matplotlib
+
+# Deep learning
+torch
+
+# Hugging Face data/model tooling
+datasets
+transformers
+sentence-transformers

@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Cluster/runtime logs
+slurm_logs/
+*.out
+*.err
+*.log
+
+# Large/generated experiment artifacts
+checkpoints/
+embeddings/
+disagreement_prediction/disagreement_prediction/
+# Model artifacts
+*.pt
+*.pth
+*.ckpt
+
+# OS/editor noise
+.DS_Store
+*.swp
+
+# Dataset files (keep dataset loaders and analysis notebooks)
+/data/**
+!/data/**/
+!/data/**/*.py
+!/data/**/*.ipynb
+
+# Generated predictions and packaged code archives
+/disagreement_prediction/
+/AAAI_training_code.zip
+
+# Local secrets
+.env
+.env.*

@@ -1,0 +1,961 @@
+\renewcommand{\arraystretch}{1.34}  
+
+\begin{table*}[!h]
+\centering
+% \scriptsize
+\begin{adjustbox}{width=\textwidth}
+\begin{tabular}{llccccccccc}
+\toprule
+\textbf{Model} &\textbf{KL$\downarrow$}& \textbf{EMD$\downarrow$} & \textbf{Brier$\downarrow$} & \textbf{Precision$\uparrow$} & \textbf{Recall$\uparrow$} & \textbf{F1$\uparrow$} & \textbf{AUC$\uparrow$} & \textbf{Mean-MSE$\downarrow$} & \textbf{Mean-Pearson $\uparrow$} & \textbf{Var-Corr $\uparrow$}\\
+
+% ================= Offensive =================
+\midrule
+\rowcolor{gray!20} \multicolumn{11}{l}{\textbf{Offensive}} \\
+\midrule
+Binary $_\text{HARD}$ &
+\textemdash &
+\textemdash &
+0.131{\tiny\,$\pm$\,0.0021} &
+0.805{\tiny\,$\pm$\,0.0076} &
+0.815{\tiny\,$\pm$\,0.0138} &
+0.810{\tiny\,$\pm$\,0.0048} &
+0.897{\tiny\,$\pm$\,0.0030} &
+\textemdash &
+0.754{\tiny\,$\pm$\,0.0069} &
+0.325{\tiny\,$\pm$\,0.0088} \\
+Binary $_\text{SOFT}$ &
+\textemdash &
+\textemdash &
+0.081{\tiny\,$\pm$\,0.0016} &
+0.805{\tiny\,$\pm$\,0.0168} &
+0.820{\tiny\,$\pm$\,0.0240} &
+0.812{\tiny\,$\pm$\,0.0053} &
+0.900{\tiny\,$\pm$\,0.0035} &
+\textemdash &
+0.762{\tiny\,$\pm$\,0.0055} &
+0.354{\tiny\,$\pm$\,0.0128} \\
+\hdashline
+Cum\_CE $_\text{HARD}$ &
+0.432{\tiny\,$\pm$\,0.0183} &
+0.413{\tiny\,$\pm$\,0.0051} &
+0.086{\tiny\,$\pm$\,0.0040} &
+{0.833}{\tiny\,$\pm$\,0.0192} &
+0.768{\tiny\,$\pm$\,0.0346} &
+0.798{\tiny\,$\pm$\,0.0109} &
+0.898{\tiny\,$\pm$\,0.0023} &
+0.311{\tiny\,$\pm$\,0.0100} &
+0.760{\tiny\,$\pm$\,0.0042} &
+0.338{\tiny\,$\pm$\,0.0098} \\
+Cum\_KL $_\text{HARD}$ &
+0.430{\tiny\,$\pm$\,0.0149} &
+0.411{\tiny\,$\pm$\,0.0082} &
+0.086{\tiny\,$\pm$\,0.0044} &
+0.832{\tiny\,$\pm$\,0.0224} &
+0.769{\tiny\,$\pm$\,0.0401} &
+0.798{\tiny\,$\pm$\,0.0147} &
+0.899{\tiny\,$\pm$\,0.0040} &
+0.310{\tiny\,$\pm$\,0.0133} &
+0.760{\tiny\,$\pm$\,0.0089} &
+0.339{\tiny\,$\pm$\,0.0090} \\
+\hdashline
+EMD $_\text{SOFT}$ &
+1.311{\tiny\,$\pm$\,0.1357} &
+\textbf{0.363}{\tiny\,$\pm$\,0.0047} &
+0.097{\tiny\,$\pm$\,0.0037} &
+0.800{\tiny\,$\pm$\,0.0141} &
+{0.832}{\tiny\,$\pm$\,0.0230} &
+0.815{\tiny\,$\pm$\,0.0058} &
+0.898{\tiny\,$\pm$\,0.0036} &
+0.366{\tiny\,$\pm$\,0.0138} &
+0.746{\tiny\,$\pm$\,0.0075} &
+\textbf{0.372}{\tiny\,$\pm$\,0.0072} \\
+Cramér $_\text{SOFT}$ &
+0.402{\tiny\,$\pm$\,0.0061} &
+0.403{\tiny\,$\pm$\,0.0075} &
+\textbf{0.079}{\tiny\,$\pm$\,0.0015} &
+0.815{\tiny\,$\pm$\,0.0106} &
+0.815{\tiny\,$\pm$\,0.0135} &
+0.815{\tiny\,$\pm$\,0.0042} &
+0.902{\tiny\,$\pm$\,0.0033} &
+0.293{\tiny\,$\pm$\,0.0052} &
+0.770{\tiny\,$\pm$\,0.0050} &
+0.360{\tiny\,$\pm$\,0.0072} \\
+Cum\_CE $_\text{SOFT}$ &
+0.397{\tiny\,$\pm$\,0.0067} &
+0.405{\tiny\,$\pm$\,0.0097} &
+\textbf{0.079}{\tiny\,$\pm$\,0.0015} &
+0.808{\tiny\,$\pm$\,0.0203} &
+0.824{\tiny\,$\pm$\,0.0238} &
+0.815{\tiny\,$\pm$\,0.0039} &
+\textbf{0.903}{\tiny\,$\pm$\,0.0029} &
+0.292{\tiny\,$\pm$\,0.0056} &
+0.771{\tiny\,$\pm$\,0.0060} &
+0.366{\tiny\,$\pm$\,0.0096} \\
+Cum\_KL $_\text{SOFT}$ &
+\textbf{0.395}{\tiny\,$\pm$\,0.0051} &
+0.410{\tiny\,$\pm$\,0.0077} &
+\textbf{0.079}{\tiny\,$\pm$\,0.0010} &
+0.807{\tiny\,$\pm$\,0.0160} &
+0.827{\tiny\,$\pm$\,0.0221} &
+\textbf{0.816}{\tiny\,$\pm$\,0.0046} &
+\textbf{0.903}{\tiny\,$\pm$\,0.0027} &
+\textbf{0.291}{\tiny\,$\pm$\,0.0039} &
+\textbf{0.771}{\tiny\,$\pm$\,0.0045} &
+0.366{\tiny\,$\pm$\,0.0094} \\
+
+% ================= HateSpeech =================
+\midrule
+\rowcolor{gray!20} \multicolumn{11}{l}{\textbf{Hate Speech}} \\
+\midrule
+
+Binary $_\text{HARD}$ &
+\textemdash &
+\textemdash &
+0.137{\tiny\,$\pm$\,0.0025} &
+0.788{\tiny\,$\pm$\,0.0296} &
+0.669{\tiny\,$\pm$\,0.0362} &
+\textbf{0.722}{\tiny\,$\pm$\,0.0123} &
+0.883{\tiny\,$\pm$\,0.0048} &
+\textemdash &
+0.742{\tiny\,$\pm$\,0.0125} &
+0.456{\tiny\,$\pm$\,0.0220} \\
+Binary $_\text{SOFT}$ &
+\textemdash &
+\textemdash &
+0.059{\tiny\,$\pm$\,0.0013} &
+0.847{\tiny\,$\pm$\,0.0227} &
+0.595{\tiny\,$\pm$\,0.0444} &
+0.697{\tiny\,$\pm$\,0.0243} &
+0.888{\tiny\,$\pm$\,0.0030} &
+\textemdash &
+0.758{\tiny\,$\pm$\,0.0090} &
+0.484{\tiny\,$\pm$\,0.0137} \\
+\hdashline
+Cum\_CE $_\text{HARD}$ &
+0.353{\tiny\,$\pm$\,0.0272} &
+0.343{\tiny\,$\pm$\,0.0086} &
+0.068{\tiny\,$\pm$\,0.0056} &
+0.874{\tiny\,$\pm$\,0.0235} &
+0.526{\tiny\,$\pm$\,0.0326} &
+0.656{\tiny\,$\pm$\,0.0215} &
+0.883{\tiny\,$\pm$\,0.0071} &
+0.235{\tiny\,$\pm$\,0.0168} &
+0.746{\tiny\,$\pm$\,0.0168} &
+0.464{\tiny\,$\pm$\,0.0132} \\
+Cum\_KL $_\text{HARD}$ &
+0.366{\tiny\,$\pm$\,0.0371} &
+0.348{\tiny\,$\pm$\,0.0066} &
+0.071{\tiny\,$\pm$\,0.0060} &
+{0.890}{\tiny\,$\pm$\,0.0177} &
+0.504{\tiny\,$\pm$\,0.0402} &
+0.642{\tiny\,$\pm$\,0.0286} &
+0.883{\tiny\,$\pm$\,0.0054} &
+0.243{\tiny\,$\pm$\,0.0198} &
+0.743{\tiny\,$\pm$\,0.0184} &
+0.451{\tiny\,$\pm$\,0.0134} \\
+\hdashline
+EMD $_\text{SOFT}$ &
+0.417{\tiny\,$\pm$\,0.0676} &
+\textbf{0.324}{\tiny\,$\pm$\,0.0083} &
+0.065{\tiny\,$\pm$\,0.0039} &
+0.833{\tiny\,$\pm$\,0.0274} &
+0.617{\tiny\,$\pm$\,0.0473} &
+0.707{\tiny\,$\pm$\,0.0224} &
+0.890{\tiny\,$\pm$\,0.0045} &
+0.230{\tiny\,$\pm$\,0.0128} &
+0.754{\tiny\,$\pm$\,0.0145} &
+0.488{\tiny\,$\pm$\,0.0169} \\
+Cramér $_\text{SOFT}$ &
+0.283{\tiny\,$\pm$\,0.0076} &
+0.345{\tiny\,$\pm$\,0.0061} &
+\textbf{0.057}{\tiny\,$\pm$\,0.0020} &
+0.846{\tiny\,$\pm$\,0.0265} &
+0.592{\tiny\,$\pm$\,0.0334} &
+0.696{\tiny\,$\pm$\,0.0177} &
+0.891{\tiny\,$\pm$\,0.0049} &
+0.206{\tiny\,$\pm$\,0.0079} &
+0.764{\tiny\,$\pm$\,0.0127} &
+0.486{\tiny\,$\pm$\,0.0147} \\
+Cum\_CE $_\text{SOFT}$ &
+\textbf{0.281}{\tiny\,$\pm$\,0.0049} &
+0.345{\tiny\,$\pm$\,0.0087} &
+\textbf{0.057}{\tiny\,$\pm$\,0.0019} &
+0.834{\tiny\,$\pm$\,0.0321} &
+{0.618}{\tiny\,$\pm$\,0.0476} &
+{0.708}{\tiny\,$\pm$\,0.0212} &
+\textbf{0.892}{\tiny\,$\pm$\,0.0038} &
+\textbf{0.205}{\tiny\,$\pm$\,0.0079} &
+\textbf{0.766}{\tiny\,$\pm$\,0.0128} &
+\textbf{0.491}{\tiny\,$\pm$\,0.0120} \\
+Cum\_KL $_\text{SOFT}$ &
+\textbf{0.281}{\tiny\,$\pm$\,0.0039} &
+0.348{\tiny\,$\pm$\,0.0058} &
+0.058{\tiny\,$\pm$\,0.0011} &
+0.831{\tiny\,$\pm$\,0.0314} &
+0.614{\tiny\,$\pm$\,0.0488} &
+0.704{\tiny\,$\pm$\,0.0215} &
+0.891{\tiny\,$\pm$\,0.0042} &
+0.206{\tiny\,$\pm$\,0.0061} &
+0.766{\tiny\,$\pm$\,0.0125} &
+0.487{\tiny\,$\pm$\,0.0098} \\
+% ================= Toxic =================
+\midrule
+\rowcolor{gray!20} \multicolumn{11}{l}{\textbf{Toxic}} \\
+\midrule
+
+Binary $_\text{HARD}$ &
+\textemdash &
+\textemdash &
+0.135{\tiny\,$\pm$\,0.0014} &
+0.523{\tiny\,$\pm$\,0.0152} &
+0.519{\tiny\,$\pm$\,0.0303} &
+0.520{\tiny\,$\pm$\,0.0095} &
+0.797{\tiny\,$\pm$\,0.0019} &
+\textemdash &
+0.578{\tiny\,$\pm$\,0.0047} &
+0.302{\tiny\,$\pm$\,0.0066} \\
+Binary $_\text{SOFT}$ &
+\textemdash &
+\textemdash &
+0.052{\tiny\,$\pm$\,0.0006} &
+0.467{\tiny\,$\pm$\,0.0181} &
+0.643{\tiny\,$\pm$\,0.0261} &
+0.540{\tiny\,$\pm$\,0.0062} &
+0.802{\tiny\,$\pm$\,0.0033} &
+\textemdash &
+0.594{\tiny\,$\pm$\,0.0057} &
+0.308{\tiny\,$\pm$\,0.0080} \\
+\hdashline
+Cum\_CE $_\text{HARD}$ &
+0.609{\tiny\,$\pm$\,0.0221} &
+0.647{\tiny\,$\pm$\,0.0105} &
+0.071{\tiny\,$\pm$\,0.0026} &
+0.637{\tiny\,$\pm$\,0.0178} &
+0.330{\tiny\,$\pm$\,0.0306} &
+0.433{\tiny\,$\pm$\,0.0233} &
+0.799{\tiny\,$\pm$\,0.0039} &
+0.618{\tiny\,$\pm$\,0.0269} &
+0.585{\tiny\,$\pm$\,0.0068} &
+0.321{\tiny\,$\pm$\,0.0070} \\
+Cum\_KL $_\text{HARD}$ &
+0.615{\tiny\,$\pm$\,0.0248} &
+0.649{\tiny\,$\pm$\,0.0095} &
+0.073{\tiny\,$\pm$\,0.0023} &
+{0.644}{\tiny\,$\pm$\,0.0270} &
+0.312{\tiny\,$\pm$\,0.0298} &
+0.418{\tiny\,$\pm$\,0.0216} &
+0.799{\tiny\,$\pm$\,0.0035} &
+{0.624}{\tiny\,$\pm$\,0.0241} &
+0.585{\tiny\,$\pm$\,0.0062} &
+0.321{\tiny\,$\pm$\,0.0077} \\
+\hdashline
+EMD $_\text{SOFT}$ &
+1.175{\tiny\,$\pm$\,0.0479} &
+\textbf{0.570}{\tiny\,$\pm$\,0.0029} &
+0.055{\tiny\,$\pm$\,0.0005} &
+0.453{\tiny\,$\pm$\,0.0098} &
+{0.674}{\tiny\,$\pm$\,0.0178} &
+0.542{\tiny\,$\pm$\,0.0046} &
+0.802{\tiny\,$\pm$\,0.0044} &
+0.456{\tiny\,$\pm$\,0.0087} &
+0.599{\tiny\,$\pm$\,0.0040} &
+0.327{\tiny\,$\pm$\,0.0090} \\
+Cramér $_\text{SOFT}$ &
+0.463{\tiny\,$\pm$\,0.0012} &
+0.603{\tiny\,$\pm$\,0.0047} &
+\textbf{0.051}{\tiny\,$\pm$\,0.0005} &
+0.477{\tiny\,$\pm$\,0.0203} &
+0.640{\tiny\,$\pm$\,0.0278} &
+\textbf{0.546}{\tiny\,$\pm$\,0.0043} &
+\textbf{0.806}{\tiny\,$\pm$\,0.0035} &
+\textbf{0.417}{\tiny\,$\pm$\,0.0053} &
+0.605{\tiny\,$\pm$\,0.0033} &
+\textbf{0.329}{\tiny\,$\pm$\,0.0089} \\
+Cum\_CE $_\text{SOFT}$ &
+\textbf{0.461}{\tiny\,$\pm$\,0.0011} &
+0.609{\tiny\,$\pm$\,0.0054} &
+\textbf{0.051}{\tiny\,$\pm$\,0.0004} &
+0.461{\tiny\,$\pm$\,0.0215} &
+0.666{\tiny\,$\pm$\,0.0324} &
+0.543{\tiny\,$\pm$\,0.0054} &
+\textbf{0.806}{\tiny\,$\pm$\,0.0024} &
+\textbf{0.417}{\tiny\,$\pm$\,0.0054} &
+\textbf{0.606}{\tiny\,$\pm$\,0.0042} &
+0.327{\tiny\,$\pm$\,0.0091} \\
+Cum\_KL $_\text{SOFT}$ &
+0.462{\tiny\,$\pm$\,0.0015} &
+0.608{\tiny\,$\pm$\,0.0053} &
+\textbf{0.051}{\tiny\,$\pm$\,0.0006} &
+0.473{\tiny\,$\pm$\,0.0137} &
+0.642{\tiny\,$\pm$\,0.0244} &
+0.544{\tiny\,$\pm$\,0.0053} &
+\textbf{0.806}{\tiny\,$\pm$\,0.0034} &
+\textbf{0.417}{\tiny\,$\pm$\,0.0062} &
+0.605{\tiny\,$\pm$\,0.0043} &
+\textbf{0.329}{\tiny\,$\pm$\,0.0099} \\
+
+% ================= Aggression =================
+\midrule
+\rowcolor{gray!20} \multicolumn{11}{l}{\textbf{Aggression}} \\
+\midrule
+Binary $_\text{HARD}$ &
+\textemdash &
+\textemdash &
+0.085{\tiny\,$\pm$\,0.0016} &
+0.877{\tiny\,$\pm$\,0.0090} &
+0.834{\tiny\,$\pm$\,0.0135} &
+0.855{\tiny\,$\pm$\,0.0049} &
+0.953{\tiny\,$\pm$\,0.0022} &
+\textemdash &
+0.835{\tiny\,$\pm$\,0.0057} &
+-0.073{\tiny\,$\pm$\,0.0336} \\
+Binary $_\text{SOFT}$ &
+\textemdash &
+\textemdash &
+0.033{\tiny\,$\pm$\,0.0011} &
+0.863{\tiny\,$\pm$\,0.0163} &
+0.853{\tiny\,$\pm$\,0.0159} &
+0.858{\tiny\,$\pm$\,0.0035} &
+0.953{\tiny\,$\pm$\,0.0015} &
+\textemdash &
+0.856{\tiny\,$\pm$\,0.0049} &
+0.180{\tiny\,$\pm$\,0.0316} \\
+\hdashline
+Cum\_CE $_\text{HARD}$ &
+0.493{\tiny\,$\pm$\,0.0375} &
+0.477{\tiny\,$\pm$\,0.0218} &
+0.046{\tiny\,$\pm$\,0.0040} &
+{0.914}{\tiny\,$\pm$\,0.0231} &
+0.782{\tiny\,$\pm$\,0.0296} &
+0.842{\tiny\,$\pm$\,0.0076} &
+0.955{\tiny\,$\pm$\,0.0025} &
+0.308{\tiny\,$\pm$\,0.0338} &
+0.891{\tiny\,$\pm$\,0.0036} &
+0.439{\tiny\,$\pm$\,0.0359} \\
+Cum\_KL $_\text{HARD}$ &
+0.522{\tiny\,$\pm$\,0.0199} &
+0.475{\tiny\,$\pm$\,0.0197} &
+0.046{\tiny\,$\pm$\,0.0035} &
+0.907{\tiny\,$\pm$\,0.0134} &
+0.798{\tiny\,$\pm$\,0.0172} &
+0.849{\tiny\,$\pm$\,0.0068} &
+0.955{\tiny\,$\pm$\,0.0029} &
+0.310{\tiny\,$\pm$\,0.0338} &
+0.891{\tiny\,$\pm$\,0.0048} &
+0.449{\tiny\,$\pm$\,0.0352} \\
+\hdashline
+EMD $_\text{SOFT}$ &
+1.341{\tiny\,$\pm$\,0.0480} &
+0.416{\tiny\,$\pm$\,0.0053} &
+0.034{\tiny\,$\pm$\,0.0013} &
+0.880{\tiny\,$\pm$\,0.0120} &
+0.839{\tiny\,$\pm$\,0.0159} &
+0.859{\tiny\,$\pm$\,0.0057} &
+0.955{\tiny\,$\pm$\,0.0018} &
+0.254{\tiny\,$\pm$\,0.0046} &
+0.873{\tiny\,$\pm$\,0.0028} &
+0.498{\tiny\,$\pm$\,0.0128} \\
+Cramér $_\text{SOFT}$ &
+0.293{\tiny\,$\pm$\,0.0037} &
+\textbf{0.410}{\tiny\,$\pm$\,0.0096} &
+0.031{\tiny\,$\pm$\,0.0005} &
+0.873{\tiny\,$\pm$\,0.0177} &
+0.846{\tiny\,$\pm$\,0.0262} &
+0.859{\tiny\,$\pm$\,0.0081} &
+\textbf{0.957}{\tiny\,$\pm$\,0.0022} &
+0.202{\tiny\,$\pm$\,0.0047} &
+0.899{\tiny\,$\pm$\,0.0033} &
+0.526{\tiny\,$\pm$\,0.0254} \\
+Cum\_CE $_\text{SOFT}$ &
+0.288{\tiny\,$\pm$\,0.0030} &
+0.415{\tiny\,$\pm$\,0.0081} &
+\textbf{0.030}{\tiny\,$\pm$\,0.0002} &
+0.868{\tiny\,$\pm$\,0.0148} &
+{0.856}{\tiny\,$\pm$\,0.0188} &
+\textbf{0.862}{\tiny\,$\pm$\,0.0053} &
+\textbf{0.957}{\tiny\,$\pm$\,0.0022} &
+\textbf{0.201}{\tiny\,$\pm$\,0.0035} &
+\textbf{0.899}{\tiny\,$\pm$\,0.0025} &
+0.531{\tiny\,$\pm$\,0.0217} \\
+Cum\_KL $_\text{SOFT}$ &
+\textbf{0.287}{\tiny\,$\pm$\,0.0040} &
+0.413{\tiny\,$\pm$\,0.0043} &
+\textbf{0.030}{\tiny\,$\pm$\,0.0003} &
+0.876{\tiny\,$\pm$\,0.0144} &
+0.842{\tiny\,$\pm$\,0.0204} &
+0.858{\tiny\,$\pm$\,0.0050} &
+\textbf{0.957}{\tiny\,$\pm$\,0.0022} &
+0.202{\tiny\,$\pm$\,0.0049} &
+0.898{\tiny\,$\pm$\,0.0031} &
+\textbf{0.537}{\tiny\,$\pm$\,0.0120} \\
+
+\bottomrule
+\end{tabular}\vspace{10pt}
+\end{adjustbox}
+\caption{\setlength{\fboxsep}{0.3pt}
+RoBERTa Performance. Comparison of models trained with four different target formats and objective functions. 
+% Cells with \colorbox{SoftOrange}{\textcolor{DarkOrange}{\strut Orange}} indicate models where training with a soft Likert Distribution performs \colorbox{SoftOrange}{\textcolor{DarkOrange}{\strut \textsc{better}}} than Binary Soft Labels. Cells with \colorbox{SoftBlue}{\textcolor{DarkBlue}{\strut Blue}} indicate models trained with Hard Labels that perform \colorbox{SoftBlue}{\textcolor{DarkBlue}{\strut \textsc{worse}}} than their Soft Label counterparts using the same loss function. 
+\textbf{Bold} denotes the best performance within each column. }\vspace{-12pt}
+\label{tab:all_datasets}
+\end{table*}
+
+
+\newpage
+
+
+\section{Results of Model Performance (Sentence-Transformer)}\label{result_sbert}
+
+\begin{table*}[!h]
+\centering
+% \scriptsize
+\begin{adjustbox}{width=\textwidth}
+\begin{tabular}{llccccccccc}
+\toprule
+\textbf{Dataset} &\textbf{KL$\downarrow$}& \textbf{EMD$\downarrow$} & \textbf{Brier$\downarrow$} & \textbf{Precision$\uparrow$} & \textbf{Recall$\uparrow$} & \textbf{F1$\uparrow$} & \textbf{AUC$\uparrow$} & \textbf{Mean-MSE$\downarrow$} & \textbf{Mean-Pearson $\uparrow$} & \textbf{Var-Corr $\uparrow$}\\
+
+% ================= Offensive =================
+\midrule
+\rowcolor{gray!20} \multicolumn{11}{l}{\textbf{Offensive}} \\
+\midrule
+Binary $_\text{HARD}$ &
+\textemdash &
+\textemdash &
+0.136{\tiny\,$\pm$\,0.0022} &
+0.811{\tiny\,$\pm$\,0.0082} &
+0.776{\tiny\,$\pm$\,0.0196} &
+0.793{\tiny\,$\pm$\,0.0080} &
+0.889{\tiny\,$\pm$\,0.0033} &
+\textemdash &
+0.741{\tiny\,$\pm$\,0.0058} &
+0.318{\tiny\,$\pm$\,0.0106} \\
+Binary $_\text{SOFT}$ &
+\textemdash &
+\textemdash &
+0.086{\tiny\,$\pm$\,0.0018} &
+0.800{\tiny\,$\pm$\,0.0169} &
+0.799{\tiny\,$\pm$\,0.0249} &
+0.799{\tiny\,$\pm$\,0.0052} &
+0.891{\tiny\,$\pm$\,0.0029} &
+\textemdash &
+0.746{\tiny\,$\pm$\,0.0058} &
+0.345{\tiny\,$\pm$\,0.0157} \\
+\hdashline
+Cum\_CE $_\text{HARD}$ &
+0.448{\tiny\,$\pm$\,0.0104} &
+0.418{\tiny\,$\pm$\,0.0087} &
+0.092{\tiny\,$\pm$\,0.0022} &
+{0.831}{\tiny\,$\pm$\,0.0167} &
+0.738{\tiny\,$\pm$\,0.0292} &
+0.781{\tiny\,$\pm$\,0.0098} &
+0.890{\tiny\,$\pm$\,0.0026} &
+0.331{\tiny\,$\pm$\,0.0063} &
+0.743{\tiny\,$\pm$\,0.0043} &
+0.338{\tiny\,$\pm$\,0.0096} \\
+Cum\_KL $_\text{HARD}$ &
+0.443{\tiny\,$\pm$\,0.0111} &
+0.424{\tiny\,$\pm$\,0.0118} &
+0.091{\tiny\,$\pm$\,0.0033} &
+0.830{\tiny\,$\pm$\,0.0164} &
+0.738{\tiny\,$\pm$\,0.0325} &
+0.780{\tiny\,$\pm$\,0.0133} &
+0.889{\tiny\,$\pm$\,0.0053} &
+0.330{\tiny\,$\pm$\,0.0100} &
+0.743{\tiny\,$\pm$\,0.0080} &
+0.337{\tiny\,$\pm$\,0.0109} \\
+
+\hdashline
+EMD $_\text{SOFT}$ &
+0.977{\tiny\,$\pm$\,0.0509} &
+\textbf{0.384}{\tiny\,$\pm$\,0.0054} &
+0.106{\tiny\,$\pm$\,0.0030} &
+0.801{\tiny\,$\pm$\,0.0123} &
+0.794{\tiny\,$\pm$\,0.0200} &
+0.797{\tiny\,$\pm$\,0.0056} &
+0.887{\tiny\,$\pm$\,0.0031} &
+0.402{\tiny\,$\pm$\,0.0112} &
+0.721{\tiny\,$\pm$\,0.0069} &
+\textbf{0.379}{\tiny\,$\pm$\,0.0073} \\
+Cramér $_\text{SOFT}$ &
+0.414{\tiny\,$\pm$\,0.0065} &
+0.419{\tiny\,$\pm$\,0.0071} &
+0.086{\tiny\,$\pm$\,0.0014} &
+0.802{\tiny\,$\pm$\,0.0156} &
+0.797{\tiny\,$\pm$\,0.0223} &
+0.799{\tiny\,$\pm$\,0.0052} &
+0.892{\tiny\,$\pm$\,0.0030} &
+0.315{\tiny\,$\pm$\,0.0053} &
+0.751{\tiny\,$\pm$\,0.0050} &
+0.359{\tiny\,$\pm$\,0.0067} \\
+Cum\_CE $_\text{SOFT}$ &
+0.410{\tiny\,$\pm$\,0.0045} &
+0.420{\tiny\,$\pm$\,0.0065} &
+\textbf{0.085}{\tiny\,$\pm$\,0.0017} &
+0.812{\tiny\,$\pm$\,0.0162} &
+0.787{\tiny\,$\pm$\,0.0262} &
+0.799{\tiny\,$\pm$\,0.0073} &
+\textbf{0.893}{\tiny\,$\pm$\,0.0042} &
+\textbf{0.312}{\tiny\,$\pm$\,0.0059} &
+\textbf{0.754}{\tiny\,$\pm$\,0.0057} &
+0.362{\tiny\,$\pm$\,0.0047} \\
+Cum\_KL $_\text{SOFT}$ &
+\textbf{0.409}{\tiny\,$\pm$\,0.0039} &
+0.422{\tiny\,$\pm$\,0.0088} &
+\textbf{0.085}{\tiny\,$\pm$\,0.0017} &
+0.792{\tiny\,$\pm$\,0.0105} &
+{0.810}{\tiny\,$\pm$\,0.0212} &
+\textbf{0.801}{\tiny\,$\pm$\,0.0066} &
+0.892{\tiny\,$\pm$\,0.0035} &
+\textbf{0.312}{\tiny\,$\pm$\,0.0068} &
+0.752{\tiny\,$\pm$\,0.0057} &
+0.365{\tiny\,$\pm$\,0.0114} \\
+
+% ================= HateSpeech =================
+\midrule
+\rowcolor{gray!20} \multicolumn{11}{l}{\textbf{Hate Speech}} \\
+\midrule
+Binary $_\text{HARD}$ &
+\textemdash &
+\textemdash &
+0.142{\tiny\,$\pm$\,0.0037} &
+0.766{\tiny\,$\pm$\,0.0349} &
+0.667{\tiny\,$\pm$\,0.0523} &
+\textbf{0.710}{\tiny\,$\pm$\,0.0160} &
+0.875{\tiny\,$\pm$\,0.0058} &
+\textemdash &
+0.733{\tiny\,$\pm$\,0.0140} &
+0.442{\tiny\,$\pm$\,0.0241} \\
+Binary $_\text{SOFT}$ &
+\textemdash &
+\textemdash &
+0.061{\tiny\,$\pm$\,0.0020} &
+0.843{\tiny\,$\pm$\,0.0408} &
+0.549{\tiny\,$\pm$\,0.0645} &
+0.661{\tiny\,$\pm$\,0.0374} &
+0.879{\tiny\,$\pm$\,0.0042} &
+\textemdash &
+0.750{\tiny\,$\pm$\,0.0120} &
+0.464{\tiny\,$\pm$\,0.0220} \\
+\hdashline
+Cum\_CE $_\text{HARD}$ &
+0.379{\tiny\,$\pm$\,0.0371} &
+0.350{\tiny\,$\pm$\,0.0128} &
+0.073{\tiny\,$\pm$\,0.0074} &
+0.856{\tiny\,$\pm$\,0.0300} &
+0.503{\tiny\,$\pm$\,0.0581} &
+0.631{\tiny\,$\pm$\,0.0413} &
+0.873{\tiny\,$\pm$\,0.0071} &
+0.251{\tiny\,$\pm$\,0.0247} &
+0.731{\tiny\,$\pm$\,0.0232} &
+{0.441}{\tiny\,$\pm$\,0.0176} \\
+Cum\_KL $_\text{HARD}$ &
+0.373{\tiny\,$\pm$\,0.0254} &
+0.350{\tiny\,$\pm$\,0.0113} &
+0.073{\tiny\,$\pm$\,0.0049} &
+{0.862}{\tiny\,$\pm$\,0.0285} &
+0.504{\tiny\,$\pm$\,0.0499} &
+0.634{\tiny\,$\pm$\,0.0332} &
+0.871{\tiny\,$\pm$\,0.0067} &
+0.249{\tiny\,$\pm$\,0.0156} &
+0.730{\tiny\,$\pm$\,0.0158} &
+{0.441}{\tiny\,$\pm$\,0.0181} \\
+\hdashline
+EMD $_\text{SOFT}$ &
+0.409{\tiny\,$\pm$\,0.0349} &
+\textbf{0.332}{\tiny\,$\pm$\,0.0108} &
+0.070{\tiny\,$\pm$\,0.0044} &
+0.817{\tiny\,$\pm$\,0.0195} &
+{0.604}{\tiny\,$\pm$\,0.0333} &
+{0.694}{\tiny\,$\pm$\,0.0178} &
+0.880{\tiny\,$\pm$\,0.0045} &
+0.245{\tiny\,$\pm$\,0.0175} &
+0.742{\tiny\,$\pm$\,0.0169} &
+\textbf{0.476}{\tiny\,$\pm$\,0.0187} \\
+Cramér $_\text{SOFT}$ &
+0.291{\tiny\,$\pm$\,0.0041} &
+0.354{\tiny\,$\pm$\,0.0110} &
+\textbf{0.060}{\tiny\,$\pm$\,0.0012} &
+0.843{\tiny\,$\pm$\,0.0323} &
+0.570{\tiny\,$\pm$\,0.0445} &
+0.678{\tiny\,$\pm$\,0.0224} &
+0.880{\tiny\,$\pm$\,0.0061} &
+0.214{\tiny\,$\pm$\,0.0053} &
+0.755{\tiny\,$\pm$\,0.0105} &
+0.462{\tiny\,$\pm$\,0.0215} \\
+Cum\_CE $_\text{SOFT}$ &
+0.289{\tiny\,$\pm$\,0.0061} &
+0.354{\tiny\,$\pm$\,0.0066} &
+\textbf{0.060}{\tiny\,$\pm$\,0.0017} &
+0.820{\tiny\,$\pm$\,0.0201} &
+0.597{\tiny\,$\pm$\,0.0548} &
+0.688{\tiny\,$\pm$\,0.0312} &
+0.880{\tiny\,$\pm$\,0.0051} &
+0.214{\tiny\,$\pm$\,0.0080} &
+0.754{\tiny\,$\pm$\,0.0126} &
+0.468{\tiny\,$\pm$\,0.0205} \\
+Cum\_KL $_\text{SOFT}$ &
+\textbf{0.287}{\tiny\,$\pm$\,0.0066} &
+0.349{\tiny\,$\pm$\,0.0061} &
+\textbf{0.060}{\tiny\,$\pm$\,0.0018} &
+0.828{\tiny\,$\pm$\,0.0121} &
+0.581{\tiny\,$\pm$\,0.0379} &
+0.682{\tiny\,$\pm$\,0.0227} &
+\textbf{0.881}{\tiny\,$\pm$\,0.0052} &
+\textbf{0.212}{\tiny\,$\pm$\,0.0082} &
+\textbf{0.756}{\tiny\,$\pm$\,0.0123} &
+0.472{\tiny\,$\pm$\,0.0186} \\
+% ================= Toxic =================
+\midrule
+\rowcolor{gray!20} \multicolumn{11}{l}{\textbf{Toxic}} \\
+\midrule
+Binary $_\text{HARD}$ &
+\textemdash &
+\textemdash &
+0.138{\tiny\,$\pm$\,0.0015} &
+0.516{\tiny\,$\pm$\,0.0154} &
+0.482{\tiny\,$\pm$\,0.0267} &
+0.497{\tiny\,$\pm$\,0.0098} &
+0.782{\tiny\,$\pm$\,0.0026} &
+\textemdash &
+0.559{\tiny\,$\pm$\,0.0041} &
+0.289{\tiny\,$\pm$\,0.0097} \\
+Binary $_\text{SOFT}$ &
+\textemdash &
+\textemdash &
+0.054{\tiny\,$\pm$\,0.0005} &
+0.453{\tiny\,$\pm$\,0.0136} &
+0.622{\tiny\,$\pm$\,0.0273} &
+0.524{\tiny\,$\pm$\,0.0031} &
+0.788{\tiny\,$\pm$\,0.0022} &
+\textemdash &
+0.574{\tiny\,$\pm$\,0.0044} &
+0.298{\tiny\,$\pm$\,0.0102} \\
+\hdashline
+Cum\_CE $_\text{HARD}$ &
+0.631{\tiny\,$\pm$\,0.0300} &
+0.660{\tiny\,$\pm$\,0.0115} &
+0.074{\tiny\,$\pm$\,0.0042} &
+0.624{\tiny\,$\pm$\,0.0285} &
+0.292{\tiny\,$\pm$\,0.0433} &
+0.395{\tiny\,$\pm$\,0.0339} &
+0.782{\tiny\,$\pm$\,0.0028} &
+{0.647}{\tiny\,$\pm$\,0.0340} &
+0.560{\tiny\,$\pm$\,0.0065} &
+0.307{\tiny\,$\pm$\,0.0099} \\
+Cum\_KL $_\text{HARD}$ &
+0.617{\tiny\,$\pm$\,0.0214} &
+0.657{\tiny\,$\pm$\,0.0098} &
+0.073{\tiny\,$\pm$\,0.0043} &
+{0.626}{\tiny\,$\pm$\,0.0314} &
+0.295{\tiny\,$\pm$\,0.0450} &
+0.397{\tiny\,$\pm$\,0.0362} &
+0.782{\tiny\,$\pm$\,0.0025} &
+0.635{\tiny\,$\pm$\,0.0327} &
+0.561{\tiny\,$\pm$\,0.0051} &
+0.306{\tiny\,$\pm$\,0.0099} \\
+\hdashline
+EMD $_\text{SOFT}$ &
+0.960{\tiny\,$\pm$\,0.0288} &
+\textbf{0.583}{\tiny\,$\pm$\,0.0021} &
+0.055{\tiny\,$\pm$\,0.0009} &
+{0.445}{\tiny\,$\pm$\,0.0096} &
+{0.641}{\tiny\,$\pm$\,0.0186} &
+{0.525}{\tiny\,$\pm$\,0.0039} &
+0.789{\tiny\,$\pm$\,0.0013} &
+0.468{\tiny\,$\pm$\,0.0059} &
+0.581{\tiny\,$\pm$\,0.0039} &
+\textbf{0.319}{\tiny\,$\pm$\,0.0071} \\
+Cramér $_\text{SOFT}$ &
+0.471{\tiny\,$\pm$\,0.0017} &
+0.615{\tiny\,$\pm$\,0.0038} &
+\textbf{0.053}{\tiny\,$\pm$\,0.0005} &
+0.454{\tiny\,$\pm$\,0.0114} &
+0.631{\tiny\,$\pm$\,0.0174} &
+\textbf{0.528}{\tiny\,$\pm$\,0.0027} &
+\textbf{0.791}{\tiny\,$\pm$\,0.0011} &
+\textbf{0.434}{\tiny\,$\pm$\,0.0048} &
+\textbf{0.584}{\tiny\,$\pm$\,0.0034} &
+0.316{\tiny\,$\pm$\,0.0079} \\
+Cum\_CE $_\text{SOFT}$ &
+\textbf{0.470}{\tiny\,$\pm$\,0.0012} &
+0.621{\tiny\,$\pm$\,0.0059} &
+\textbf{0.053}{\tiny\,$\pm$\,0.0004} &
+0.450{\tiny\,$\pm$\,0.0171} &
+0.634{\tiny\,$\pm$\,0.0356} &
+0.525{\tiny\,$\pm$\,0.0044} &
+\textbf{0.791}{\tiny\,$\pm$\,0.0015} &
+0.435{\tiny\,$\pm$\,0.0046} &
+0.583{\tiny\,$\pm$\,0.0053} &
+0.315{\tiny\,$\pm$\,0.0105} \\
+Cum\_KL $_\text{SOFT}$ &
+\textbf{0.470}{\tiny\,$\pm$\,0.0016} &
+0.621{\tiny\,$\pm$\,0.0046} &
+\textbf{0.053}{\tiny\,$\pm$\,0.0005} &
+0.452{\tiny\,$\pm$\,0.0217} &
+0.629{\tiny\,$\pm$\,0.0448} &
+0.525{\tiny\,$\pm$\,0.0050} &
+\textbf{0.791}{\tiny\,$\pm$\,0.0015} &
+0.436{\tiny\,$\pm$\,0.0051} &
+0.582{\tiny\,$\pm$\,0.0053} &
+0.313{\tiny\,$\pm$\,0.0087} \\
+
+% ================= Aggression =================
+\midrule
+\rowcolor{gray!20} \multicolumn{11}{l}{\textbf{Aggression}} \\
+\midrule
+
+Binary $_\text{HARD}$ &
+\textemdash &
+\textemdash &
+0.095{\tiny\,$\pm$\,0.0030} &
+0.862{\tiny\,$\pm$\,0.0150} &
+0.815{\tiny\,$\pm$\,0.0167} &
+0.838{\tiny\,$\pm$\,0.0050} &
+0.942{\tiny\,$\pm$\,0.0033} &
+\textemdash &
+0.814{\tiny\,$\pm$\,0.0094} &
+-0.085{\tiny\,$\pm$\,0.0640} \\
+Binary $_\text{SOFT}$ &
+\textemdash &
+\textemdash &
+0.038{\tiny\,$\pm$\,0.0009} &
+0.841{\tiny\,$\pm$\,0.0163} &
+0.847{\tiny\,$\pm$\,0.0179} &
+0.843{\tiny\,$\pm$\,0.0067} &
+0.944{\tiny\,$\pm$\,0.0026} &
+\textemdash &
+0.843{\tiny\,$\pm$\,0.0033} &
+0.122{\tiny\,$\pm$\,0.0383} \\
+\hdashline
+Cum\_CE $_\text{HARD}$ &
+0.526{\tiny\,$\pm$\,0.0388} &
+0.508{\tiny\,$\pm$\,0.0156} &
+0.052{\tiny\,$\pm$\,0.0033} &
+0.883{\tiny\,$\pm$\,0.0164} &
+0.783{\tiny\,$\pm$\,0.0170} &
+0.830{\tiny\,$\pm$\,0.0065} &
+0.944{\tiny\,$\pm$\,0.0030} &
+0.360{\tiny\,$\pm$\,0.0266} &
+0.869{\tiny\,$\pm$\,0.0064} &
+0.401{\tiny\,$\pm$\,0.0191} \\
+KL\_Loss $_\text{HARD}$ &
+0.527{\tiny\,$\pm$\,0.0410} &
+0.511{\tiny\,$\pm$\,0.0213} &
+0.054{\tiny\,$\pm$\,0.0055} &
+{0.892}{\tiny\,$\pm$\,0.0160} &
+0.772{\tiny\,$\pm$\,0.0386} &
+0.827{\tiny\,$\pm$\,0.0166} &
+0.944{\tiny\,$\pm$\,0.0034} &
+0.360{\tiny\,$\pm$\,0.0332} &
+0.870{\tiny\,$\pm$\,0.0056} &
+0.398{\tiny\,$\pm$\,0.0328} \\
+\hdashline
+EMD $_\text{SOFT}$ &
+0.617{\tiny\,$\pm$\,0.0808} &
+\textbf{0.420}{\tiny\,$\pm$\,0.0078} &
+0.041{\tiny\,$\pm$\,0.0017} &
+0.856{\tiny\,$\pm$\,0.0093} &
+0.830{\tiny\,$\pm$\,0.0115} &
+0.843{\tiny\,$\pm$\,0.0074} &
+0.945{\tiny\,$\pm$\,0.0035} &
+0.248{\tiny\,$\pm$\,0.0081} &
+0.874{\tiny\,$\pm$\,0.0052} &
+\textbf{0.518}{\tiny\,$\pm$\,0.0127} \\
+Cramér $_\text{SOFT}$ &
+0.322{\tiny\,$\pm$\,0.0070} &
+0.440{\tiny\,$\pm$\,0.0077} &
+0.037{\tiny\,$\pm$\,0.0015} &
+0.838{\tiny\,$\pm$\,0.0159} &
+{0.854}{\tiny\,$\pm$\,0.0182} &
+\textbf{0.846}{\tiny\,$\pm$\,0.0078} &
+\textbf{0.947}{\tiny\,$\pm$\,0.0039} &
+0.238{\tiny\,$\pm$\,0.0080} &
+0.879{\tiny\,$\pm$\,0.0048} &
+0.496{\tiny\,$\pm$\,0.0152} \\
+Cum\_CE $_\text{SOFT}$ &
+\textbf{0.316}{\tiny\,$\pm$\,0.0073} &
+0.451{\tiny\,$\pm$\,0.0050} &
+\textbf{0.036}{\tiny\,$\pm$\,0.0016} &
+0.849{\tiny\,$\pm$\,0.0191} &
+0.843{\tiny\,$\pm$\,0.0254} &
+0.845{\tiny\,$\pm$\,0.0084} &
+\textbf{0.947}{\tiny\,$\pm$\,0.0039} &
+\textbf{0.237}{\tiny\,$\pm$\,0.0081} &
+\textbf{0.880}{\tiny\,$\pm$\,0.0053} &
+0.481{\tiny\,$\pm$\,0.0117} \\
+Cum\_KL $_\text{SOFT}$ &
+\textbf{0.316}{\tiny\,$\pm$\,0.0066} &
+0.448{\tiny\,$\pm$\,0.0109} &
+0.037{\tiny\,$\pm$\,0.0016} &
+0.851{\tiny\,$\pm$\,0.0265} &
+0.840{\tiny\,$\pm$\,0.0335} &
+0.844{\tiny\,$\pm$\,0.0104} &
+\textbf{0.947}{\tiny\,$\pm$\,0.0035} &
+\textbf{0.237}{\tiny\,$\pm$\,0.0083} &
+0.879{\tiny\,$\pm$\,0.0048} &
+0.498{\tiny\,$\pm$\,0.0199} \\
+
+\bottomrule
+\end{tabular}\vspace{10pt}
+\end{adjustbox}
+\caption{\setlength{\fboxsep}{0.3pt}
+Sentence-Transformer Performance: Comparison of models trained with four different target formats and objective functions. 
+% Cells with \colorbox{SoftOrange}{\textcolor{DarkOrange}{\strut Orange}} indicate models where training with a soft Likert Distribution performs \colorbox{SoftOrange}{\textcolor{DarkOrange}{\strut \textsc{better}}} than Binary Soft Labels. Cells with \colorbox{SoftBlue}{\textcolor{DarkBlue}{\strut Blue}} indicate models trained with Hard Labels that perform \colorbox{SoftBlue}{\textcolor{DarkBlue}{\strut \textsc{worse}}} than their Soft Label counterparts using the same loss function. 
+\textbf{Bold} denotes the best performance within each column. }\vspace{-12pt}
+\label{tab:all_datasets_sbert}
+\end{table*}
+
+
+\renewcommand{\arraystretch}{1.1}  
+
+% \begin{table*}[t!]
+% \centering
+% \footnotesize
+% \begin{tabular}{lccccccccc}
+% \toprule
+% \textbf{Dataset} & \textbf{EMD$\downarrow$} & \textbf{ECE$\downarrow$} & \textbf{Brier$\downarrow$} & \textbf{Precision$\uparrow$} & \textbf{Recall$\uparrow$} & \textbf{F1$\uparrow$} & \textbf{AUC$\uparrow$} & \textbf{Mean-MSE$\downarrow$} & \textbf{Mean-Pearson $\uparrow$} & \textbf{Var-Corr $\uparrow$}\\
+% \midrule
+
+% % ================= Offensive =================
+% \rowcolor{gray!20} \multicolumn{11}{l}{\textbf{Offensive}} \\
+% \midrule
+% \color[HTML]{  000000}{Binary $_\text{HARD}$ }          & 0.5115                         & 0.0287 & 0.0893 & 0.7800 & 0.7313                         & 0.7542 & 0.8904 & 0.4297 & 0.323 \\
+% \color[HTML]{  000000}{Binary $_\text{SOFT}$ }          & 0.5117                         & 0.0252                         & 0.0871                         & 0.7886                         & 0.7284                         & 0.7564                         & 0.8936                         & 0.4257& 0.344 \\
+% \hdashline
+% \color[HTML]{  000000}{Cum\_CE $_\text{HARD}$}          & 0.4181 & 0.0806 & 0.0949 & \cellcolor[HTML]{FFFFFF}0.8451 & 0.6261 & 0.7192 & 0.8949                         & \cellcolor[HTML]{FFFFFF}\textbf{0.3088} & {0.330}\\
+% \color[HTML]{  000000}{Cum\_KL $_\text{HARD}$ }               & 0.4242 & 0.0708 & 0.0939 & \cellcolor[HTML]{FFFFFF}0.8358 & 0.6325 & 0.7200 & 0.8929 & 0.3097 &{0.321}\\
+
+% \color[HTML]{  000000}{EMD\_L1 $_\text{SOFT}$ }      & \textbf{0.3849} & 0.1337                         & 0.1139                         & 0.7670                         & 0.7494 & 0.7577 & 0.8892 & 0.4061 &{\textbf{0.382}} \\
+% \color[HTML]{  000000}{EMD\_L2 $_\text{SOFT}$ }             & 0.4229 & 0.0190 & 0.0864 & 0.7894 & 0.7250                         & 0.7556                         & 0.8943 & 0.3121 &{0.362}\\
+
+% \color[HTML]{  000000}{Cum\_CE $_\text{SOFT}$  }       & 0.4314 & \textbf{0.0180} & 0.0863 & 0.7869                         & 0.7272                         & 0.7549                         & 0.8946 & 0.3108 &{0.361}\\
+% \color[HTML]{  000000}{Cum\_KL $_\text{SOFT}$ }            & 0.4222 & 0.0202 & \textbf{0.0858} & 0.7775                         & 0.7494 & \textbf{0.7627} & \textbf{0.8959} & \textbf{0.3088}&{0.366} \\
+
+
+% % ================= HateSpeech =================
+% \midrule
+% \rowcolor{gray!20} \multicolumn{11}{l}{\textbf{HateSpeech}} \\
+% \midrule
+% \color[HTML]{  000000}{Binary $_\text{HARD}$ }          & 0.3828                         & 0.0635 & 0.0649 & 0.7502 & 0.6257                         & \textbf{0.6797} & 0.8734 & 0.2563 &{0.416}\\
+% \color[HTML]{  000000}{Binary $_\text{SOFT}$ }          & 0.3946                         & 0.0309                         & 0.0560                         & 0.8524                         & 0.5268                         & 0.6495                         & 0.8823                         & 0.2767   &{0.435}                       \\
+% \hdashline
+% \color[HTML]{ 000000}{Cum\_CE $_\text{HARD}$}          & 0.3533 & 0.0668 & 0.0612 & \cellcolor[HTML]{FFFFFF}0.8762 & 0.4748 & 0.6132 & 0.8832 & 0.2258  &{0.434}\\
+% \color[HTML]{  000000}{Cum\_KL $_\text{HARD}$ }               & 0.3522 & 0.0814 & 0.0641 & \cellcolor[HTML]{FFFFFF}0.9019 & 0.4292 & 0.5798 & 0.8815 & 0.2265 &{0.433}\\
+% \color[HTML]{  000000}{EMD\_L1 $_\text{SOFT}$ }      & \textbf{0.3346} & 0.0658                         & 0.0603                         & 0.8351 & 0.5314 & 0.6480 & 0.8829 & 0.2418  &{\textbf{0.449}}\\
+% \color[HTML]{  000000}{EMD\_L2 $_\text{SOFT}$ }             & 0.3582 & \textbf{0.0203} & \textbf{0.0549} & 0.8586 & 0.5177                         & 0.6451                         & 0.8832 & 0.2169 &{0.439} \\
+% \color[HTML]{  000000}{Cum\_CE $_\text{SOFT}$  }       & 0.3543 & 0.0220 & \textbf{0.0549} & 0.8640 & 0.4994 & 0.6324                         & 0.8845 & \textbf{0.2167}  &{0.445}\\
+% \color[HTML]{  000000}{Cum\_KL $_\text{SOFT}$ }            & 0.3579 & 0.0261 & 0.0550 & 0.8280 & 0.5452 & 0.6555 & \textbf{0.8852} & 0.2173  &{0.443}\\
+
+% % ================= Toxic =================
+% \midrule
+% \rowcolor{gray!20} \multicolumn{11}{l}{\textbf{Toxic}} \\
+% \midrule
+% \color[HTML]{000000}{Binary $_\text{HARD}$ }          & 0.7166 & 0.0841 & 0.0413 & 0.5468 & 0.1246 & 0.1980 & 0.7928 & 0.6183  &{0.270}\\
+% \color[HTML]{  000000}{Binary $_\text{SOFT}$ }          & 0.6984                         & 0.0100                         & 0.0333                         & 0.4052                         & 0.2478                         & 0.3059                         & 0.7997                         & 0.5117   &{0.290}                       \\
+% \hdashline
+% \color[HTML]{  000000}{Cum\_CE $_\text{HARD}$}         & 0.6539 & 0.1020 & 0.0441 & 0.5124                         & 0.1581 & 0.2406 & 0.8086 & 0.4388 &{0.262} \\
+% \color[HTML]{  000000}{Cum\_KL $_\text{HARD}$ }               & 0.6588 & 0.1061 & 0.0453 & 0.5328                         & 0.1381 & 0.2170 & 0.8081 & 0.4406 &{0.265}  \\
+% \color[HTML]{  000000}{EMD\_L1 $_\text{SOFT}$ }      & \textbf{0.5843} & 0.0633                         & 0.0377                         & 0.4147 & 0.2680 & 0.3228 & 0.8103 & 0.4619 &{\textbf{0.311}} \\
+% \color[HTML]{  000000}{EMD\_L2 $_\text{SOFT}$ }             & 0.6143 & 0.0127 & 0.0326 & 0.4202 & 0.2604 & 0.3172 & 0.8117 & 0.4397 &{0.305}\\
+% \color[HTML]{  000000}{Cum\_CE $_\text{SOFT}$  }       & 0.6267 & 0.0104 & \textbf{0.0325} & 0.3897 & 0.3091 & \textbf{0.3424} & \textbf{0.8131} & 0.4390 &{0.303} \\
+% \color[HTML]{  000000}{Cum\_KL $_\text{SOFT}$ }            & 0.6240 & \textbf{0.0097} & \textbf{0.0325} & 0.4180 & 0.2695 & 0.3253 & 0.8119 & \textbf{0.4369} &{0.305} \\
+
+
+% % ================= Politeness =================
+% \midrule
+% \rowcolor{gray!20} \multicolumn{11}{l}{\textbf{Politeness}} \\
+% \midrule
+% \color[HTML]{  000000}{Binary $_\text{HARD}$ }          & 1.4768 & 0.0425 & 0.0813 & 0.4065 & 0.5644 & 0.4697 & 0.5068 & 1.4023  &{-0.007}\\ \color[HTML]{  000000}{\color[HTML]{  000000}{Binary $_\text{SOFT}$ }  }        & 1.4262                         & 0.0265                         & 0.0794                         & 0.3982                         & 0.8807                         & 0.5471                         & 0.5027                         & 1.1927    &{0.008}                      \\
+
+% \hdashline
+% \color[HTML]{  000000}{Cum\_CE $_\text{HARD}$}          & 0.7039 & 0.0244 & 0.0793 & 0.3988 & 0.8479 & 0.5415 & 0.5051                         & \textbf{0.5929}     &{0.034}                     \\
+% \color[HTML]{  000000}{Cum\_KL $_\text{HARD}$ }               & 0.7037                         & 0.0350 & 0.0800 & 0.3951 & 0.5335 & 0.3963 & 0.5068                         & {0.5932} &{0.028}                        \\
+% \color[HTML]{  000000}{EMD\_L1 $_\text{SOFT}$ }      & \textbf{0.6857} & 0.0354                         & 0.0799                         & 0.4022 & 0.3941 & 0.3764 & 0.5005 & 0.5952 &{0.019} \\
+% \color[HTML]{  000000}{EMD\_L2 $_\text{SOFT}$ }             & 0.7768 & 0.0244 & 0.0791 & 0.4007 & 0.8420 & 0.5336 & 0.5030 & 0.5942 &{\textbf{0.035}} \\
+% \color[HTML]{  000000}{Cum\_CE $_\text{SOFT}$  }       & 0.7631 & 0.0231 & \textbf{0.0789} & 0.4018 & 0.9568 & \textbf{0.5654} & \textbf{0.5074} & 0.5937  &{0.029} \\
+% \color[HTML]{  000000}{Cum\_KL $_\text{SOFT}$ }            & 0.7676 & \textbf{0.0217} & \textbf{0.0789} & 0.3994 & 0.9163 & 0.5522 & 0.5060 & 0.5937  &{0.029} \\
+% \bottomrule
+% \end{tabular}\vspace{3pt}
+% \caption{\setlength{\fboxsep}{0.3pt}
+% Performance comparison of models trained with four different target formats and objective functions. Cells with \colorbox{SoftOrange}{\textcolor{DarkOrange}{\strut Orange}} indicate models where training with a soft Likert Distribution performs \colorbox{SoftOrange}{\textcolor{DarkOrange}{\strut \textsc{better}}} than Binary Soft Labels. Cells with \colorbox{SoftBlue}{\textcolor{DarkBlue}{\strut Blue}} indicate models trained with Hard Labels that perform  \colorbox{SoftBlue}{\textcolor{DarkBlue}{\strut \textsc{worse}}} than their Soft Label counterparts using the same loss function. \textbf{Bold} denotes the best performance within each column. \vspace{-10pt} }
+% \label{tab:all_datasets} 
+% \end{table*}
+
+
+
+% \begin{table*}[t]
+% \centering
+% \small
+% \begin{tabular}{lcccccccc}
+% \toprule
+% \textbf{Dataset} & \textbf{EMD$\downarrow$} & \textbf{ECE$\downarrow$} & \textbf{Brier$\downarrow$} & \textbf{Precision$\uparrow$} & \textbf{Recall$\uparrow$} & \textbf{F1$\uparrow$} & \textbf{AUC$\uparrow$} & \textbf{Mean-MSE$\downarrow$} \\
+% \midrule
+
+% \rowcolor{gray!20} \multicolumn{11}{l}{\textbf{Offensive}} \\
+% \midrule
+% \color[HTML]{  000000}{Binary $_\text{HARD}$ }         & 0.5168 & 0.0398 & 0.0397 & 0.9563 & 0.9991 & 0.9772 & 0.8519 & 0.2930 \\
+% \color[HTML]{  000000}{Binary $_\text{SOFT}$ }         & 0.5685 & 0.0197 & 0.0388 & 0.9575 & 0.9980 & 0.9773 & 0.8438 & 0.3510 \\
+% \hdashline
+% \color[HTML]{  000000}{Cum\_CE $_\text{HARD}$}          & 0.1608 & 0.0256 & 0.0384 & 0.9654 & 0.9921 & 0.9786 & 0.8592 & 0.0852 \\
+% \color[HTML]{  000000}{Cum\_KL $_\text{HARD}$ }          & 0.1589 & 0.0249 & 0.0379 & 0.9661 & 0.9903 & 0.9780 & 0.8619 & 0.0845 \\
+
+% EMD\_L1 & \textbf{0.0971} & 0.0660 & 0.0445 & 0.9626 & 0.9967 & \textbf{0.9793} & 0.8014 & 0.0975 \\
+% \color[HTML]{  000000}{EMD\_L2 $_\text{SOFT}$ }       & 0.1402 & 0.0267 & 0.0381 & 0.9642 & 0.9942 & 0.9790 & 0.8544 & 0.0848 \\
+% \color[HTML]{  000000}{Cum\_CE $_\text{SOFT}$  }       & 0.1475 & \textbf{0.0154} & \textbf{0.0370} & 0.9630 & 0.9955 & 0.9789 & 0.8480 & \textbf{0.0822} \\
+% BCE\_RL & 0.1517 & 0.0181 & 0.0375 & 0.9644 & 0.9938 & 0.9788 & 0.8486 & 0.0840 \\
+% BCE\_Bidirectional & 0.1535 & 0.0216 & 0.0380 & 0.9640 & 0.9922 & 0.9779 & 0.8533 & 0.0842 \\
+% \color[HTML]{  000000}{Cum\_KL $_\text{SOFT}$ }       & 0.1494 & 0.0172 & 0.0374 & 0.9637 & 0.9942 & 0.9787 & 0.8491 & 0.0829 \\
+% \midrule
+
+
+% \rowcolor{gray!20} \multicolumn{11}{l}{\textbf{HateSpeech}} \\
+% \midrule
+% \color[HTML]{  000000}{Binary $_\text{HARD}$ }         & 0.3882 & 0.0505 & 0.0617 & 0.7893 & 0.5690 & 0.6544 & 0.8773 & 0.2728 \\
+% \color[HTML]{  000000}{Binary $_\text{SOFT}$ }         & 0.3973 & 0.0306 & 0.0567 & 0.8452 & 0.5114 & 0.6343 & 0.8806 & 0.2849 \\
+% \hdashline
+% \color[HTML]{  000000}{Cum\_CE $_\text{HARD}$}          & 0.3459 & 0.0532 & 0.0586 & 0.8355 & 0.5215 & 0.6417 & 0.8814 & 0.2402 \\
+% \color[HTML]{  000000}{Cum\_KL $_\text{HARD}$ }          & 0.3541 & 0.0522 & 0.0599 & 0.8309 & 0.5394 & 0.6522 & 0.8768 & 0.2469 \\
+
+% EMD\_L1 & \textbf{0.3341} & 0.0724 & 0.0616 & 0.8727 & 0.4945 & 0.6298 & 0.8843 & 0.2468 \\
+% \color[HTML]{  000000}{EMD\_L2 $_\text{SOFT}$ }       & 0.3556 & \textbf{0.0207} & \textbf{0.0544} & 0.8457 & 0.5283 & 0.6502 & 0.8844 & 0.2154 \\
+% \color[HTML]{  000000}{Cum\_CE $_\text{SOFT}$  }       & 0.3605 & \textbf{0.0207} & {0.0543} & 0.8516 & 0.5266 & 0.6499 & 0.8842 & 0.2157 \\
+% BCE\_RL & 0.3582 & 0.0219 & 0.0552 & 0.8319 & 0.5422 & \textbf{0.6552} & 0.8830 & 0.2183 \\
+% BCE\_Bidirectional & 0.3536 & 0.0230 & 0.0544 & 0.8608 & 0.5125 & 0.6399 & \textbf{0.8856} & \textbf{0.2140} \\
+% \color[HTML]{  000000}{Cum\_KL $_\text{SOFT}$ }       & 0.3618 & 0.0334 & 0.0562 & 0.8692 & 0.4971 & 0.6271 & 0.8827 & 0.2217 \\
+% \midrule
+
+
+% \rowcolor{gray!20} \multicolumn{11}{l}{\textbf{Toxic}} \\
+% \midrule
+% \color[HTML]{  000000}{Binary $_\text{HARD}$ }         & 0.7181 & 0.0874 & 0.0418 & 0.5424 & 0.1280 & 0.2070 & 0.7933 & 0.6243 \\
+% \color[HTML]{  000000}{Binary $_\text{SOFT}$ }         & 0.6963 & {0.0098} & 0.0332 & 0.4203 & 0.2475 & 0.3112 & 0.8019 & 0.5111 \\
+% \hdashline
+% \color[HTML]{  000000}{Cum\_CE $_\text{HARD}$}          & 0.6628 & 0.0828 & 0.0403 & 0.5210 & 0.1607 & 0.2411 & 0.8038 & 0.6513 \\
+% \color[HTML]{  000000}{Cum\_KL $_\text{HARD}$ }          & 0.6521 & 0.0791 & 0.0398 & 0.5264 & 0.1403 & 0.2198 & 0.8030 & 0.6182 \\
+
+% EMD\_L1 & \textbf{0.5847} & 0.0687 & 0.0385 & 0.4323 & 0.2307 & 0.2996 & 0.8087 & 0.4730 \\
+% \color[HTML]{  000000}{EMD\_L2 $_\text{SOFT}$ }       & 0.6143 & 0.0105 & {0.0325} & 0.4262 & 0.2656 & 0.3264 & \textbf{0.8124} & \textbf{0.4363} \\
+% \color[HTML]{  000000}{Cum\_CE $_\text{SOFT}$  }       & 0.6242 & \textbf{0.0065} & \textbf{0.0324} & 0.4278 & 0.2600 & 0.3229 & 0.8112 & 0.4371 \\
+% BCE\_RL & 0.6237 & 0.0097 & 0.0326 & 0.3937 & 0.2964 & 0.3332 & 0.8111 & 0.4377 \\
+% BCE\_Bidirectional & 0.6262 & 0.0108 & 0.0326 & 0.3881 & 0.3111 & \textbf{0.3437} & 0.8107 & 0.4396 \\
+% \color[HTML]{  000000}{Cum\_KL $_\text{SOFT}$ }       & 0.6251 & 0.0087 & 0.0325 & 0.4185 & 0.2667 & 0.3232 & 0.8109 & 0.4370 \\
+% \midrule
+
+% \rowcolor{gray!20} \multicolumn{11}{l}{\textbf{Politeness}} \\
+% \midrule
+% \color[HTML]{  000000}{Binary $_\text{HARD}$ }         & 1.4776 & 0.0354 & 0.0806 & 0.4026 & 0.3564 & 0.3688 & 0.5066 & 1.4034 \\
+% \color[HTML]{  000000}{Binary $_\text{SOFT}$ }         & 1.4383 & 0.0270 & 0.0796 & 0.4020 & 0.6577 & 0.4933 & 0.5039 & 1.2406 \\
+% \hdashline
+% \color[HTML]{  000000}{Cum\_CE $_\text{HARD}$}          & 0.7747 & 0.1016 & 0.0893 & 0.0000 & 0.0000 & 0.0000 & 0.4989 & 0.6454 \\
+% \color[HTML]{  000000}{Cum\_KL $_\text{HARD}$ }          & 0.7766 & 0.1084 & 0.0913 & 0.0000 & 0.0000 & 0.0000 & 0.4997 & 0.6488 \\
+
+% EMD\_L1 & \textbf{0.6862} & 0.0342 & 0.0797 & 0.3806 & 0.1588 & 0.1570 & 0.5078 & 0.5946 \\
+% \color[HTML]{  000000}{EMD\_L2 $_\text{SOFT}$ }       & 0.7704 & 0.0186 & 0.0787 & 0.3997 & 0.6793 & 0.4664 & 0.5019 & \textbf{0.5927} \\
+% \color[HTML]{  000000}{Cum\_CE $_\text{SOFT}$  }       & 0.7681 & 0.0236 & 0.0791 & 0.4000 & 0.5702 & 0.4256 & \textbf{0.5080} & 0.5941 \\
+% BCE\_RL & 0.7751 & 0.0192 & 0.0787 & 0.4027 & 0.9278 & 0.5612 & 0.5047 & 0.5931 \\
+% BCE\_Bidirectional & 0.7701 & 0.0251 & 0.0791 & 0.4002 & 1.0000 & \textbf{0.5716} & 0.5041 & 0.5940 \\
+% \color[HTML]{  000000}{Cum\_KL $_\text{SOFT}$ }       & 0.7641 & \textbf{0.0141} & \textbf{0.0785} & 0.3989 & 0.8882 & 0.5492 & 0.5054 & {0.5921} \\
+% \bottomrule
+% \label{tab:all_datasets}
+% \end{tabular}
+% \caption{Performance of models across datasets. Arrows indicate whether lower ($\downarrow$) or higher ($\uparrow$) is better. Bold indicates the best result per column.}
+% \end{table*}
