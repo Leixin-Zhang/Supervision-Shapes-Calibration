@@ -21,7 +21,17 @@ slurm_logs/
 # Large/generated experiment artifacts
 checkpoints/
 embeddings/
-disagreement_prediction/disagreement_prediction/
+disagreement_prediction/disagreement_prediction/*
+!/disagreement_prediction/result_uncertainty/
+!/disagreement_prediction/result_uncertainty_summary/
+!/disagreement_prediction/result_hard_mean_rounded_summary/
+!/disagreement_prediction/aggression_rescaled_cum_ce/
+/disagreement_prediction/aggression_rescaled_cum_ce/*
+!/disagreement_prediction/aggression_rescaled_cum_ce/*_metrics.csv
+!/disagreement_prediction/result_cum_kl_majority/
+/disagreement_prediction/result_cum_kl_majority/*
+!/disagreement_prediction/result_cum_kl_majority/*_results.csv
+/disagreement_prediction/result_cum_kl_majority/*pred_results*
 # Model artifacts
 *.pt
 *.pth
@@ -38,7 +48,17 @@ disagreement_prediction/disagreement_prediction/
 !/data/**/*.ipynb
 
 # Generated predictions and packaged code archives
-/disagreement_prediction/
+/disagreement_prediction/*
+!/disagreement_prediction/result_uncertainty/
+!/disagreement_prediction/result_uncertainty_summary/
+!/disagreement_prediction/result_hard_mean_rounded_summary/
+!/disagreement_prediction/aggression_rescaled_cum_ce/
+/disagreement_prediction/aggression_rescaled_cum_ce/*
+!/disagreement_prediction/aggression_rescaled_cum_ce/*_metrics.csv
+!/disagreement_prediction/result_cum_kl_majority/
+/disagreement_prediction/result_cum_kl_majority/*
+!/disagreement_prediction/result_cum_kl_majority/*_results.csv
+/disagreement_prediction/result_cum_kl_majority/*pred_results*
 /AAAI_training_code.zip
 
 # Local secrets
